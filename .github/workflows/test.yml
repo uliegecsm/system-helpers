@@ -118,7 +118,6 @@ jobs:
             id-token: write
 
         steps:
-            - run: echo '${{ toJSON(github.event) }}'
             - uses: actions/download-artifact@v8
               with:
                   name: package-sdist
