@@ -16,8 +16,8 @@ def get_list_of_packages_from_requirements_file(*, file : pathlib.Path) -> typin
     are supported.
     """
     packages = []
-    with file.open(mode = "r") as file:
-        for line in file:
+    with file.open(mode = "r") as stream:
+        for line in stream:
             line = line.strip()
             if line and not line.startswith('#'):
                 packages.extend(line.strip().split())
